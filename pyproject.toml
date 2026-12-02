@@ -1,0 +1,29 @@
+[project]
+name = "mcp-server-blueprint"
+version = "0.1.0"
+description = "Local MCP task-management server blueprint built with FastMCP, SQLite, and LangChain."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=4.1.4",
+    "langchain-openai>=1.7.3",
+    "langchain[mcp]>=1.4.7",
+    "python-dotenv>=1.0.1",
+]
+
+[project.scripts]
+mcp-server-blueprint = "mcp_server_blueprint.server:main"
+
+[build-system]
+requires = ["uv_build>=0.12.22,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "ruff>=0.17.3",
+]
+
+[tool.pytest.ini_options]
+asyncio_default_fixture_loop_scope = "function"
